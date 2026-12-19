@@ -12,7 +12,7 @@ function setTimeline(anchor){
   $('slider').max=years.length-1
   $('resolution').textContent={
     fixed:'',
-    annual:'One calendar year per step.',
+    annual:'',
     rolling:'Trailing windows advance one year at a time. Chart labels show the ending year. Do not add overlapping windows.'
   }[mode]
 }

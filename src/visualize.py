@@ -1,4 +1,5 @@
 """Bundle static files so the site also works directly from Finder."""
+from html import escape
 import json
 import shutil
 from plotly.offline import get_plotlyjs
@@ -30,7 +31,10 @@ def visualize(root, config, tables):
                                shares=json.loads(visible.to_json(orient="records")))
     data = dict(config=config, events=events, countries=countries, timelines=timelines)
     for file in (root / "src/web").iterdir():
-        if file.suffix in {".html", ".css", ".js", ".ttf", ".txt"}:
+        if file.name == "index.html":
+            template = file.read_text(encoding="utf-8")
+            (out / file.name).write_text(template.replace("{{title}}", escape(config["title"])), encoding="utf-8")
+        elif file.suffix in { ".css", ".js", ".ttf", ".txt"}:
             shutil.copyfile(file, out / file.name)
     (out / "dataset.js").write_text("const DATA = " + json.dumps(data) + ";")
     (out / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")

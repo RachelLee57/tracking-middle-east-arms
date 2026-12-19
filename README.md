@@ -1,4 +1,4 @@
-# Arming the Middle East and North Africa: Mapping Global Influence
+# Arms Imports in the Middle East and North Africa Region
 
 [RachelLee57/tracking-middle-east-arms](https://github.com/RachelLee57/tracking-middle-east-arms)
 
