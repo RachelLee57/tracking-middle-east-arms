@@ -39,3 +39,26 @@ def visualize(root, config, tables):
     (out / "dataset.js").write_text("const DATA = " + json.dumps(data) + ";")
     (out / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")
     print("Dashboard ready in docs/index.html")
+
+
+def standalone(out, target):
+    """Make an offline copy without uploading its embedded data."""
+    import base64
+    import re
+
+    page = (out / "index.html").read_text(encoding="utf-8")
+    css = (out / "style.css").read_text(encoding="utf-8")
+    for font in out.glob("*.ttf"):
+        encoded = base64.b64encode(font.read_bytes()).decode("ascii")
+        css = css.replace(f"url({font.name})", f"url(data:font/ttf;base64,{encoded})")
+    for license_file in out.glob("*-OFL.txt"):
+        css += "\n/*" + license_file.read_text(encoding="utf-8").replace("*/", "* /") + "*/"
+    page = page.replace('<link rel="stylesheet" href="style.css">', f"<style>{css}</style>")
+
+    def embed(match):
+        js = (out / match[1]).read_text(encoding="utf-8")
+        js = re.sub("</script", lambda _: r"<\/script", js, flags=re.I)
+        return f"<script>{js}</script>"
+
+    page = re.sub(r'<script src="([\w.-]+\.js)"></script>', embed, page)
+    target.write_text(page, encoding="utf-8")

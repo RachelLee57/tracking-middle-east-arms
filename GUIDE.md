@@ -94,7 +94,7 @@ If two versions disagree, the build stops before replacing the cleaned data. Kee
 
 The suffix precedes .csv in supplier_shares and recipient_periods. Rolling windows advance yearly. The chart labels each by its end year. Shares use summed volumes, so a low-volume year carries less weight. Never sum overlapping periods. Switching modes uses the current end year as the reference.
 
-The Region menu filters both profiles and map shading. Edit regions in config.json to reassign recipients. New unmapped names default to Other. The non_state_recipients list includes subnational governments as well as non-state actors, without implying opposition status or territorial control. src/web/timeline.js manages these controls.
+The Region menu filters both profiles and map shading. Edit regions in config.json to reassign recipients. New unmapped names default to Other. The non_state_recipients list groups recipients separately from sovereign states, without implying opposition status or territorial control. src/web/timeline.js manages these controls.
 
 ## Explore the dashboard
 
@@ -135,3 +135,5 @@ Download matching individual or combined supplier exports for the same full rang
 A newer present-day boundary file cannot reconstruct the past. For a replacement Natural Earth file retain Polygon/MultiPolygon geometry and rename ADMIN to name and ADM0_A3 to id under properties. Review names, aliases and bounds after rebuilding. Historical boundaries would need a dated layer, sources and a rule for intervals spanning changes. That feature is not implemented.
 
 The two typefaces are bundled in src/web with their OFL licenses from Google Fonts. The build copies them to docs for offline use.
+
+Each build also creates data/processed/Dashboard.html. Double-click it to open a standalone copy. It embeds the data, fonts, map and JavaScript. External source links need internet access. Keep this file private unless cleared for distribution.
