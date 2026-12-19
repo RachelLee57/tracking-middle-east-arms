@@ -24,6 +24,9 @@ def summarize(frame, config):
                            & (total > 0)).fillna(False)
 
     summary = groups.sum(min_count=1).rename("total_tiv_millions").to_frame()
+    # HHI uses fractional shares. Missing and zero-only groups stay undefined.
+    squared = shares.assign(square=(shares.share_pct / 100) ** 2)
+    summary["supplier_hhi"] = squared.groupby(KEY).square.sum(min_count=1)
     leaders = shares[shares.is_leader].groupby(KEY)
     summary["leading_suppliers"] = leaders.supplier.agg(" | ".join)
     summary["leading_share_pct"] = leaders.share_pct.first()

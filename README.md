@@ -28,7 +28,7 @@ The first command creates a private Python environment. In a new terminal repeat
 1. Keep original exports in data/raw/. The adjacent project's older Data folder is separate. The build reads only the files directly inside data/raw/ with a .csv extension. Add an export by copying it there, update by replacing its old copy, or remove it by moving it out. Keep backups outside this directory.
 2. build.py reads config.json for the project title, paths and inclusive years. It calls src/clean_data.py, which locates the Supplier header beneath SIPRI's notes, verifies the annual columns and four summary fields, and reads the recipient from the final “Total exports to …” row. Use one recipient per UTF-8 comma-separated export with all configured years. Filenames can vary. Unrecognized formats stop the build for review.
 3. The cleaner turns each supplier row into one record per year. It keeps SIPRI labels, including historical names, unknown suppliers and asterisks. It rejects repeated recipient/supplier/year combinations, invalid numbers and inconsistent totals. Each successful build replaces the generated files in data/processed/, even when the input folder is empty. Validation failures leave the previous results in place. Fix the reported input and rerun before using those results.
-4. src/analyze.py calculates five-year totals, supplier shares and dominant suppliers. src/visualize.py bundles the results and map with the website. Historical events are reserved for a future stage.
+4. src/analyze.py calculates five-year totals, supplier shares and dominant suppliers. src/visualize.py bundles the results and map with the website. The timeline reads linked events from data/historical_events.json.
 5. requirements.txt lists the current dependencies, pandas and Plotly. .gitignore keeps the environment, caches, raw exports and generated tables out of Git by default. Empty .gitkeep files preserve folders in Git.
 
 ## Review the results
@@ -52,7 +52,7 @@ SIPRI rounds displayed figures independently. The check allows half a unit per p
 
 ## Read the five-year results
 
-Open data/processed/recipient_periods.csv first. Each row covers one recipient and one time period. The future map will use leading_suppliers for color and leading_share_pct for intensity on a fixed 0–100 scale. A leader can have less than 50%. This measures share of reported arms transfer volume. Political influence requires additional evidence.
+Open data/processed/recipient_periods.csv first. Each row covers one recipient and one time period. The map uses leading_suppliers for color and leading_share_pct for intensity on a fixed 0–100 scale. A leader can have less than 50%. This measures share of reported arms transfer volume. Political influence requires additional evidence.
 
 Open data/processed/supplier_shares.csv to see every supplier behind each result. Divide the supplier's summed annual TIV by the sum across all suppliers for that recipient and period, then multiply by 100. This includes unknown suppliers. SIPRI's separately rounded totals can differ. Blank annual cells are skipped. An entirely blank group stays blank.
 
@@ -65,6 +65,16 @@ Double-click docs/index.html in Finder. Keep the other docs files beside it. Cli
 Edit src/web/index.html for layout, style.css for appearance and app.js for map interaction and the Plotly chart. Run python build.py and reload the browser. Files under docs are generated copies. Publishing docs would make the aggregated data public.
 
 The SVG map uses data/countries.geojson from Natural Earth 1:50m Admin 0 Countries (https://github.com/nvkelso/natural-earth-vector), with only ADMIN and ADM0_A3 retained as name and id. Boundaries are fixed across time. Names matching ADMIN map automatically within the configured bounds. If spelling differs, add an entry under aliases in config.json mapping the SIPRI name to ADM0_A3. Add optional label positions by code as [longitude, latitude]. Unmatched entities remain in the menu. Adjust supplier colors and the default period in config.json.
+
+## Explore the dashboard
+
+Use Map view to compare the leading supplier, a single supplier’s share, transfer volume or concentration. The volume scale stays fixed across time. The profile menu can show only states or only non-state actors. Choosing a country on the map returns to a state profile.
+
+The supplier_hhi column is the sum of squared supplier fractions. A single supplier gives 1, two equal suppliers give 0.5. Zero and missing totals have no concentration score. Grouping unknown suppliers together may increase this score.
+
+Edit non_state_recipients in config.json using exact export labels for new groups. Add timeline entries to data/historical_events.json with a numeric year, title and HTTPS source. These links provide context and do not imply causation. The map views and historical notes live in src/web/views.js.
+
+Run python -m unittest discover -s tests to check ties, zero and missing values, concentration, partial periods and empty inputs. A fresh GitHub checkout needs local CSVs before the dashboard can show data.
 
 ## Working with GitHub
 

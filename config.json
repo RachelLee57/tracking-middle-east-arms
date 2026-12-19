@@ -78,5 +78,9 @@
     "Belarus": "#827357",
     "North Korea": "#846986",
     "unknown supplier(s)": "#737c85"
-  }
+  },
+  "non_state_recipients": [
+    "PKK (Turkiye)*",
+    "PLO (Israel)*"
+  ]
 }

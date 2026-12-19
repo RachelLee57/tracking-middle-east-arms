@@ -22,11 +22,14 @@ function setupMap(){
   for(let y=Math.ceil(s/5)*5;y<n;y+=5) svg('path',{d:'M0 '+Y(y)+'h800',stroke:'#d9d9d5'})
   const labels=[]
   for(const f of countries){
-    const name=names.find(v=>c.aliases[v]===f.id || v===f.name)
+    const name=names.find(v=>!nonState.has(v) && (c.aliases[v] ? c.aliases[v]===f.id : v===f.name))
     const path=svg('path',{d:f.rings.map(r=>'M'+r.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join('L')+'Z').join(''),class:'land',fill:'#f9f9f6','fill-rule':'evenodd'})
     if(!name)continue
     shapes.set(name,path)
-    path.onclick=()=>{$('country').value=name;render()}
+    path.onclick=()=>{
+      if($('actors').value==='group')$('actors').value='all'
+      chooseProfiles(name);render()
+    }
     if(c.labels[f.id])labels.push([name,...c.labels[f.id]])
   }
   for(const [name,x,y] of labels){
@@ -35,29 +38,11 @@ function setupMap(){
     t.style.pointerEvents='auto';t.style.cursor='pointer';t.onclick=shapes.get(name).onclick
   }
 }
-function drawMap(rows,selected){
-  const keys=new Set()
-  for(const d of rows){
-    const p=shapes.get(d.recipient)
-    if(!p)continue
-    const leader=d.status==='leader'
-    const key=d.status==='tie'?'Tie':d.leading_suppliers
-    if(key)keys.add(key)
-    p.setAttribute('class','land active'+(selected===d.recipient?' selected':''))
-    p.setAttribute('fill',key?color(key):d.status==='zero'?'url(#zero)':'#bfc2c3')
-    p.setAttribute('fill-opacity',key ? .16+.58*d.leading_share_pct/100:1)
-    const title=document.createElementNS(map.namespaceURI,'title')
-    title.textContent=d.recipient+' · '+(leader?key+' '+pct(d.leading_share_pct):d.status)
-    p.replaceChildren(title)
-  }
-  $('legend').replaceChildren()
-  for(const k of [...keys].sort()){
-    const el=document.createElement('span'), chip=document.createElement('i')
-    chip.style.background=color(k);el.append(chip,k);$('legend').append(el)
-  }
-}
 function profile(d,history){
   $('scope').textContent=label(d)+(shapes.has(d.recipient)?'':' · Profile only')
+  const hhi=d.supplier_hhi==null?'—':d.supplier_hhi.toFixed(3)
+  const extra=$('view').value==='supplier'?metric(d,'supplier').text+' · ':''
+  $('focus').textContent=extra+'Supplier concentration (HHI) '+hhi
   $('volume').textContent=fmt(d.total_tiv_millions)
   $('share').textContent=pct(d.leading_share_pct)
   const bars=$('bars')
@@ -86,17 +71,26 @@ function render(i=index){
   const name=$('country').value
   $('slider').value=index;$('period').selectedIndex=index
   $('date').textContent=label(rows[0])
+  context(rows[0])
   drawMap(rows,name)
   profile(rows.find(d=>d.recipient===name),periods.filter(d=>d.recipient===name).sort((a,b)=>a.period_start-b.period_start))
 }
 function init(){
   if(!names.length){document.querySelector('main').textContent='No exports found. Add CSVs to data/raw and rebuild.';document.querySelector('.time').remove();return}
   $('range').textContent=c.start_year+' — '+c.end_year+'  /  '+names.length+' RECIPIENTS'
-  for(const name of names)$('country').add(new Option(name,name))
+  for(const supplier of [...new Set(shares.map(r=>r.supplier))].sort()){
+    $('supplier').add(new Option(supplier,supplier))
+  }
+  $('view').options[1].disabled=!shares.length
+  $('actors').options[1].disabled=!names.some(n=>!nonState.has(n))
+  $('actors').options[2].disabled=!names.some(n=>nonState.has(n))
+  $('actors').onchange=()=>{chooseProfiles($('country').value);render()}
+  $('view').onchange=$('supplier').onchange=()=>render()
   for(const year of years)$('period').add(new Option(label(periods.find(d=>d.period_start===year)),year))
   setupMap()
   const ranked=periods.filter(d=>d.period_start===years[index] && shapes.has(d.recipient)).sort((a,b)=>b.total_tiv_millions-a.total_tiv_millions)
-  $('country').value=ranked[0]?.recipient||names[0]
+  chooseProfiles(ranked[0]?.recipient||names[0])
+  if(ranked[0]?.status==='leader')$('supplier').value=ranked[0].leading_suppliers
   $('slider').max=years.length-1
   $('slider').oninput=()=>render(+$('slider').value)
   $('period').onchange=()=>render($('period').selectedIndex)

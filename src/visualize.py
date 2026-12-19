@@ -17,7 +17,12 @@ def visualize(root, config, shares, summary):
                  if any(west-2 <= x <= east+2 and south-2 <= y <= north+2 for x,y in ring)]
         if rings:
             countries.append(dict(**f["properties"], rings=rings))
-    data = dict(config=config, countries=countries,
+    events = json.loads((root / "data/historical_events.json").read_text(encoding="utf-8"))
+    for event in events:
+        if not (isinstance(event.get("year"), int) and event.get("title")
+                and event.get("source", "").startswith("https://")):
+            raise ValueError(f"Invalid historical event: {event}")
+    data = dict(config=config, events=events, countries=countries,
                 periods=json.loads(summary.to_json(orient="records")),
                 shares=json.loads(shares[shares.tiv_millions.notna()].to_json(orient="records")))
     for file in (root / "src/web").iterdir():
