@@ -1,6 +1,6 @@
 # Arms Imports in the Middle East and North Africa Region
 
-**Open the dashboard** — Download the separately provided `Dashboard.html` file and double-click it to view it in a web browser. No VS Code or Python installation is needed.
+**[Open the interactive dashboard →](https://rachellee57.github.io/tracking-middle-east-arms/)**
 
 [Build instructions for the source code](GUIDE.md#getting-started)
 

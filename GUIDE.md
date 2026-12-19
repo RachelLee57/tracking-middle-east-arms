@@ -62,7 +62,7 @@ A tie lists all leaders separated by | and gives each one's individual share. Pe
 
 Double-click docs/index.html in Finder. Keep the other docs files beside it. Click a country or choose a recipient, then drag the timeline or press Play. The opening period is 2020–2024, the last full interval. The largest mapped recipient by volume opens first.
 
-Edit src/web/index.html for layout, style.css for appearance and app.js for map interaction and the Plotly chart. Run python build.py and reload the browser. Files under docs are generated copies. Publishing docs would make the aggregated data public.
+Edit src/web/index.html for layout, style.css for appearance and app.js for map interaction and the Plotly chart. Run python build.py and reload the browser. Files under docs are generated copies. The published site includes annual values and calculated statistics in docs/dataset.js.
 
 The SVG map uses data/countries.geojson from Natural Earth 1:50m Admin 0 Countries (https://github.com/nvkelso/natural-earth-vector), with only ADMIN and ADM0_A3 retained as name and id. Boundaries are fixed across time. Names matching ADMIN map automatically within the configured bounds. If spelling differs, add an entry under aliases in config.json mapping the SIPRI name to ADM0_A3. Unmatched entities remain in the menu. Adjust supplier colors and the default period in config.json.
 
@@ -124,9 +124,9 @@ git push -u origin main
 
 For later changes, use git add with the specific files you edited, then git commit to save a version and git push to upload it. The original CSVs and generated tables stay local.
 
-Edit a source file on GitHub with the pencil, commit to main, then run git pull --ff-only locally with a clean working tree. Run python build.py and refresh docs/index.html. GitHub edits alone do not rebuild this project. Avoid staging everything while docs is untracked.
+Edit a source file on GitHub with the pencil, commit to main, then run git pull --ff-only locally with a clean working tree. Run python build.py and refresh docs/index.html. GitHub edits alone do not rebuild this project.
 
-Only after reviewing SIPRI reproduction terms and deciding to publish, stage docs with git add docs, commit and push. This includes downloadable aggregates. Configure Pages to publish main /docs on an eligible repository. Repeat the build and docs commit for future releases.
+GitHub Pages serves the docs folder on main. To update the live dashboard, rebuild, review the generated files, stage docs with git add docs, commit and push. Check that new datasets are cleared for publication first.
 
 ## Updating coverage
 
