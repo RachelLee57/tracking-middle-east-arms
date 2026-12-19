@@ -65,8 +65,11 @@ function drawMap(rows,selected){
 
 function jumpToEvent(year){
   if(timer)$('play').click()
-  const window=periods.find(row=>row.period_start<=year && year<=row.period_end)
-  if(window)render(years.indexOf(window.period_start))
+  // Match the chart's end-year labels even if the first recipient changes.
+  const start=$('timeline').value==='rolling'
+    ? Math.max(c.start_year,year-c.period_years+1)
+    : years.filter(y=>y<=year).at(-1)
+  if(years.includes(start))render(years.indexOf(start))
 }
 
 function context(d){
@@ -95,7 +98,7 @@ function context(d){
     if(!nearest && year>=d.period_start)nearest=row
   }
   $('eventPeriod').textContent=label(d)+(first?'':' · No listed event')
-  const target=first||nearest||box.lastElementChild
+  const target=($('timeline').value==='rolling' && box.querySelector('[data-year="'+d.period_end+'"]')) || first || nearest || box.lastElementChild
   if(target)box.scrollTop=target.offsetTop-24
 }
 

@@ -1,5 +1,20 @@
 [
   {
+    "year": 1951,
+    "title": "Libya gains independence",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
+    "year": 1953,
+    "title": "A US-backed coup removes Iranian prime minister Mohammad Mossadegh",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
+    "year": 1954,
+    "title": "The Algerian War of Independence begins on 1 November",
+    "source": "https://www.cheminsdememoire.gouv.fr/sites/default/files/2021-05/Guide%20Comm%C3%A9moration%20SNU%202020%20v4.pdf#page=6"
+  },
+  {
     "year": 1956,
     "title": "Suez Crisis",
     "source": "https://history.state.gov/milestones/1953-1960/suez"
@@ -20,9 +35,34 @@
     "source": "https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973"
   },
   {
+    "year": 1975,
+    "title": "Civil war breaks out in Lebanon",
+    "source": "https://www.cfr.org/backgrounders/what-hezbollah"
+  },
+  {
     "year": 1978,
     "title": "Camp David Accords",
     "source": "https://history.state.gov/milestones/1977-1980/camp-david"
+  },
+  {
+    "year": 1979,
+    "title": "The Iranian Revolution ends the monarchy",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
+    "year": 1980,
+    "title": "Iraq invades Iran, starting an eight-year war",
+    "source": "https://history.state.gov/historicaldocuments/frus1969-76v37/d282"
+  },
+  {
+    "year": 1982,
+    "title": "Israel invades Lebanon. Hezbollah emerges with Iranian support",
+    "source": "https://www.cfr.org/backgrounders/what-hezbollah"
+  },
+  {
+    "year": 1987,
+    "title": "The first Palestinian intifada begins in Gaza and spreads to the West Bank",
+    "source": "https://www.un.org/unispal/en/history"
   },
   {
     "year": 1988,
@@ -41,11 +81,6 @@
   },
   {
     "year": 1991,
-    "title": "Dissolution of the Soviet Union",
-    "source": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
-  },
-  {
-    "year": 1991,
     "title": "Kurdish uprising begins in Rania, northern Iraq",
     "source": "https://archive.gov.krd/dfr/dfr.gov.krd/p/p5426.html?l=12&p=290&r=367"
   },
@@ -55,9 +90,29 @@
     "source": "https://peacekeeping.un.org/en/factsheet/minurso"
   },
   {
+    "year": 1991,
+    "title": "Dissolution of the Soviet Union",
+    "source": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+  },
+  {
     "year": 1992,
     "title": "Iraq’s Kurdistan Region elects its first parliament",
     "source": "https://us.gov.krd/kurdistan-parliament/"
+  },
+  {
+    "year": 1993,
+    "title": "Israel and the PLO sign the first Oslo agreement",
+    "source": "https://www.un.org/unispal/en/history"
+  },
+  {
+    "year": 2000,
+    "title": "The second Palestinian intifada begins",
+    "source": "https://www.un.org/unispal/en/history"
+  },
+  {
+    "year": 2003,
+    "title": "A US-led invasion topples Saddam Hussein’s government in Iraq",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
   },
   {
     "year": 2003,
@@ -70,9 +125,39 @@
     "source": "https://www.un.org/unispal/en/document/auto-insert-186298"
   },
   {
+    "year": 2010,
+    "title": "Protests in Tunisia spark the Arab Spring",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
+    "year": 2011,
+    "title": "Arab Spring protests force Tunisia’s Ben Ali and Egypt’s Mubarak from office",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
+    "year": 2011,
+    "title": "Protests in Syria face a government crackdown and escalate into civil war",
+    "source": "https://www.cfr.org/education/learn/reading/middle-east-timeline"
+  },
+  {
     "year": 2011,
     "title": "UN Security Council adopts Resolution 1973 on Libya",
     "source": "https://main.un.org/securitycouncil/en/s/res/1973-%282011%29"
+  },
+  {
+    "year": 2013,
+    "title": "Hezbollah publicly confirms fighting alongside Assad’s forces in Syria",
+    "source": "https://www.cfr.org/backgrounders/what-hezbollah"
+  },
+  {
+    "year": 2014,
+    "title": "Houthi forces seize Sana’a as Yemen’s civil war begins",
+    "source": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
+  },
+  {
+    "year": 2015,
+    "title": "A Saudi-led coalition intervenes in Yemen against the Houthis",
+    "source": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
   },
   {
     "year": 2015,
@@ -80,14 +165,49 @@
     "source": "https://main.un.org/securitycouncil/en/content/2231/background"
   },
   {
+    "year": 2018,
+    "title": "Yemen’s warring parties agree to a ceasefire around Hudaydah in Stockholm",
+    "source": "https://dppa.un.org/en/united-nations-mission-to-support-the-hudaydah-agreement-unmha-2019-ongoing"
+  },
+  {
+    "year": 2019,
+    "title": "Algeria’s Hirak movement mobilizes against a fifth term for Bouteflika",
+    "source": "https://www.hrw.org/news/2020/09/06/algeria-activist-facing-charges-peaceful-support-protests"
+  },
+  {
+    "year": 2019,
+    "title": "Iraq’s October protests challenge corruption and poor public services",
+    "source": "https://iraq.un.org/en/149850-demonstrations-iraq-hro-report"
+  },
+  {
     "year": 2021,
     "title": "NATO’s Resolute Support mission in Afghanistan ends",
     "source": "https://www.nato.int/en/what-we-do/operations-and-missions/resolute-support-mission-in-afghanistan-2015-2021"
   },
   {
+    "year": 2022,
+    "title": "Yemen’s government and the Houthis agree to a UN-brokered nationwide truce",
+    "source": "https://www.un.org/sg/en/content/sg/press-events/2022-04-01/secretary-generals-press-encounter-nationwide-truce-yemen"
+  },
+  {
     "year": 2023,
     "title": "7 October attacks in Israel and escalation in Gaza",
     "source": "https://www.un.org/unispal/wp-content/uploads/2023/10/Escalation-in-the-Gaza-Strip-and-Israel-_-Flash-Update-1-as-of-18_00-7-October-2023-_-United-Nations-Office-for-the-Coordination-of-Humanitarian-Affairs-occupied-Palestinian-territory.pdf"
+  },
+  {
+    "year": 2023,
+    "title": "Hezbollah and Israel begin exchanging fire across the Lebanon border",
+    "source": "https://www.cfr.org/backgrounders/what-hezbollah"
+  },
+  {
+    "year": 2023,
+    "title": "The Houthis begin attacking commercial shipping in the Red Sea",
+    "source": "https://www.cfr.org/global-conflict-tracker/conflict/war-yemen"
+  },
+  {
+    "year": 2024,
+    "title": "Assad’s fall in Syria disrupts Iran’s “Axis of Resistance” network",
+    "source": "https://www.chathamhouse.org/2024/12/fall-assad-has-exposed-extent-damage-irans-axis-resistance"
   },
   {
     "year": 2025,
