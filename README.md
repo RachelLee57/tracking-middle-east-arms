@@ -1,5 +1,7 @@
 # Arming the Middle East: Mapping Global Influence
 
+[RachelLee57/tracking-middle-east-arms](https://github.com/RachelLee57/tracking-middle-east-arms)
+
 ## Source and limitations
 
 - This dashboard visualizes [SIPRI Arms Transfers Database](https://www.sipri.org/databases/armstransfers) data on major conventional arms.
@@ -64,29 +66,23 @@ Edit src/web/index.html for layout, style.css for appearance and app.js for map 
 
 The SVG map uses data/countries.geojson from Natural Earth 1:50m Admin 0 Countries (https://github.com/nvkelso/natural-earth-vector), with only ADMIN and ADM0_A3 retained as name and id. Boundaries are fixed across time. Names matching ADMIN map automatically within the configured bounds. If spelling differs, add an entry under aliases in config.json mapping the SIPRI name to ADM0_A3. Add optional label positions by code as [longitude, latitude]. Unmatched entities remain in the menu. Adjust supplier colors and the default period in config.json.
 
-## Put only this project on GitHub
+## Working with GitHub
 
-At setup, the Git root was the parent Github Projects folder. Do not push that folder. In VS Code open Arming the Middle East itself. To create an independent local repository inside it, run these commands once from the folder containing build.py.
+In VS Code open the folder containing build.py. The repository is already initialized. Run these commands to check which folder Git tracks, where it uploads and which files have changed.
 
 ```sh
-git init -b main
 git rev-parse --show-toplevel
+git remote -v
+git status
 ```
 
-The printed path should end in Arming the Middle East. Select that repository in VS Code if two appear. To start with source only, leave docs untracked and stage just these paths.
+The remote named origin should point to https://github.com/RachelLee57/tracking-middle-east-arms.git. To upload the committed source and connect the local main branch to GitHub, run the following command and sign in if prompted.
 
 ```sh
-git add .gitignore README.md config.json build.py requirements.txt src data/countries.geojson data/historical_events.json data/raw/.gitkeep data/processed/.gitkeep
-git diff --cached --name-only
-```
-
-Check the list before committing. Keep CSVs, .venv and docs/dataset.js out of this first commit. Create an empty private repository on GitHub without a README or license. Replace YOUR-USERNAME with your account name.
-
-```sh
-git commit -m "Add dashboard source"
-git remote add origin https://github.com/YOUR-USERNAME/middle-east-arms-map.git
 git push -u origin main
 ```
+
+For later changes, use git add with the specific files you edited, then git commit to save a version and git push to upload it. The original CSVs and generated tables stay local.
 
 Edit a source file on GitHub with the pencil, commit to main, then run git pull --ff-only locally with a clean working tree. Run python build.py and refresh docs/index.html. GitHub edits alone do not rebuild this project. Avoid staging everything while docs is untracked.
 
