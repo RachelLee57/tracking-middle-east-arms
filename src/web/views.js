@@ -40,9 +40,7 @@ function drawMap(rows,selected){
     p.setAttribute('class','land active'+(selected===d.recipient?' selected':''))
     p.setAttribute('fill',m.zero?'url(#zero)':m.value==null?'#bfc2c3':m.key?color(m.key):ink)
     p.setAttribute('fill-opacity',m.value==null?1:.16+.58*m.value)
-    const title=document.createElementNS(map.namespaceURI,'title')
-    title.textContent=d.recipient+' · '+m.text
-    p.replaceChildren(title)
+    p.setAttribute('aria-label',d.recipient+' · '+m.text)
   }
   const legend=$('legend')
   legend.replaceChildren()
@@ -65,21 +63,40 @@ function drawMap(rows,selected){
   }[mode]
 }
 
+function jumpToEvent(year){
+  if(timer)$('play').click()
+  const window=periods.find(row=>row.period_start<=year && year<=row.period_end)
+  if(window)render(years.indexOf(window.period_start))
+}
+
 function context(d){
   const box=$('context')
-  box.replaceChildren()
-  for(const event of DATA.events){
-    if(event.year<d.period_start || event.year>d.period_end)continue
-    if(!box.childElementCount){
-      const h=document.createElement('small')
-      h.textContent='HISTORICAL CONTEXT'
-      box.append(h)
+  if(!box.childElementCount){
+    for(const event of DATA.events){
+      if(event.year<c.start_year || event.year>c.end_year)continue
+      const row=document.createElement('div'),button=document.createElement('button')
+      const year=document.createElement('strong'),link=document.createElement('a')
+      row.dataset.year=event.year
+      year.textContent=event.year
+      button.append(year,event.title)
+      button.onclick=()=>jumpToEvent(event.year)
+      link.href=event.source;link.target='_blank';link.rel='noopener'
+      link.textContent='↗';link.title='Source for '+event.title
+      link.setAttribute('aria-label',link.title)
+      row.append(button,link);box.append(row)
     }
-    const a=document.createElement('a')
-    a.href=event.source;a.target='_blank';a.rel='noopener'
-    a.textContent=event.year+'   '+event.title+' ↗'
-    box.append(a)
   }
+  let first=null,nearest=null
+  for(const row of box.children){
+    const year=Number(row.dataset.year)
+    const active=year>=d.period_start && year<=d.period_end
+    row.classList.toggle('current',active)
+    if(active && !first)first=row
+    if(!nearest && year>=d.period_start)nearest=row
+  }
+  $('eventPeriod').textContent=label(d)+(first?'':' · No listed event')
+  const target=first||nearest||box.lastElementChild
+  if(target)box.scrollTop=target.offsetTop-24
 }
 
 function chooseProfiles(preferred){

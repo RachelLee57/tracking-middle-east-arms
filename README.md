@@ -64,7 +64,17 @@ Double-click docs/index.html in Finder. Keep the other docs files beside it. Cli
 
 Edit src/web/index.html for layout, style.css for appearance and app.js for map interaction and the Plotly chart. Run python build.py and reload the browser. Files under docs are generated copies. Publishing docs would make the aggregated data public.
 
-The SVG map uses data/countries.geojson from Natural Earth 1:50m Admin 0 Countries (https://github.com/nvkelso/natural-earth-vector), with only ADMIN and ADM0_A3 retained as name and id. Boundaries are fixed across time. Names matching ADMIN map automatically within the configured bounds. If spelling differs, add an entry under aliases in config.json mapping the SIPRI name to ADM0_A3. Add optional label positions by code as [longitude, latitude]. Unmatched entities remain in the menu. Adjust supplier colors and the default period in config.json.
+The SVG map uses data/countries.geojson from Natural Earth 1:50m Admin 0 Countries (https://github.com/nvkelso/natural-earth-vector), with only ADMIN and ADM0_A3 retained as name and id. Boundaries are fixed across time. Names matching ADMIN map automatically within the configured bounds. If spelling differs, add an entry under aliases in config.json mapping the SIPRI name to ADM0_A3. Unmatched entities remain in the menu. Adjust supplier colors and the default period in config.json.
+
+## Find or add a dataset
+
+Open data/processed/dataset_index.csv in Numbers or Excel. Filter by recipient or source_file. Section numbers start at 1 within each file. The index stays on your Mac and is replaced on every successful build.
+
+1. Copy a single or combined SIPRI annual supplier CSV for the configured years directly into data/raw. Leave the file contents unchanged.
+2. In the VS Code terminal in the folder containing build.py, run `.venv/bin/python build.py` on your Mac. This reads all exports and updates the index, tables and dashboard.
+3. Check the index for included, duplicate or empty sections. Refresh docs/index.html. Assign new names under regions in config.json if needed and rebuild.
+
+Hover over a country for its name. Select a Major events entry to jump to its period. The arrow opens the source. The selected events are regional context across all recipients.
 
 ## Combined downloads and timeline options
 
@@ -122,6 +132,6 @@ Only after reviewing SIPRI reproduction terms and deciding to publish, stage doc
 
 Download matching individual or combined supplier exports for the same full range. For a new release, archive the previous inputs outside data/raw, replace the whole set and update end_year. Check validation.csv, the first and last periods, missing years and changed historical totals. Record export dates and release notes. Keep non-state recipients separate from country totals.
 
-A newer present-day boundary file cannot reconstruct the past. For a replacement Natural Earth file retain Polygon/MultiPolygon geometry and rename ADMIN to name and ADM0_A3 to id under properties. Review names, aliases, labels and bounds after rebuilding. Historical boundaries would need a dated layer, sources and a rule for intervals spanning changes. That feature is not implemented.
+A newer present-day boundary file cannot reconstruct the past. For a replacement Natural Earth file retain Polygon/MultiPolygon geometry and rename ADMIN to name and ADM0_A3 to id under properties. Review names, aliases and bounds after rebuilding. Historical boundaries would need a dated layer, sources and a rule for intervals spanning changes. That feature is not implemented.
 
 The two typefaces are bundled in src/web with their OFL licenses from Google Fonts. The build copies them to docs for offline use.

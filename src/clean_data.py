@@ -156,9 +156,17 @@ def clean(root, config):
     audit = pd.DataFrame(checks, columns=CHECKS).astype(
         {key: "Int64" for key in CHECKS[5:8]})
     output.mkdir(parents=True, exist_ok=True)
-    # Replace only our three generated files after validation and serialization.
+    # Replace only generated files after validation and serialization.
     with TemporaryDirectory(dir=output) as folder:
         staging = output / folder
+        # One row per source section, including skipped sections.
+        with (staging / "dataset_index.csv").open("w", newline="", encoding="utf-8") as file:
+            writer = csv.writer(file)
+            writer.writerow(["recipient", "disposition", "section", "years", "source_file", "duplicate_of"])
+            for info in metadata:
+                writer.writerow([info["recipient"] or "Unidentified", info["disposition"],
+                                 info["section"], info["columns"][-4], info["source_file"],
+                                 info.get("duplicate_of", "")])
         frame.to_csv(staging / "transfers.csv", index=False)
         audit.to_csv(staging / "validation.csv", index=False)
         (staging / "sources.json").write_text(json.dumps(metadata, indent=2, ensure_ascii=False),

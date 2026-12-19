@@ -1,5 +1,5 @@
 {
-  "title": "Arming the Middle East and North Africa: Mapping Global Influence",
+  "title": "Arming the Middle East and North Africa",
   "start_year": 1950,
   "period_years": 5,
   "end_year": 2025,
@@ -14,72 +14,6 @@
   "default_period": 2020,
   "aliases": {
     "Turkiye": "TUR"
-  },
-  "labels": {
-    "TUR": [
-      35,
-      39
-    ],
-    "EGY": [
-      29,
-      27
-    ],
-    "ISR": [
-      32,
-      32
-    ],
-    "IRQ": [
-      43.5,
-      33
-    ],
-    "IRN": [
-      54,
-      32
-    ],
-    "AFG": [
-      66,
-      34
-    ],
-    "SAU": [
-      44,
-      24
-    ],
-    "BHR": [
-      52,
-      26
-    ],
-    "JOR": [
-      37,
-      30
-    ],
-    "SYR": [
-      38,
-      35
-    ],
-    "YEM": [
-      47,
-      15.6
-    ],
-    "MAR": [
-      -6,
-      32
-    ],
-    "DZA": [
-      2,
-      28
-    ],
-    "TUN": [
-      10,
-      35
-    ],
-    "LBY": [
-      17,
-      27
-    ],
-    "KWT": [
-      48,
-      29.5
-    ]
   },
   "colors": {
     "United States": "#547fa0",

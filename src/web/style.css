@@ -52,3 +52,21 @@ summary:hover{color:var(--hover)}
 @media(max-width:700px){#map text{font-size:18px}#map{min-height:0}.tools label:not([hidden]){gap:4px}.tools select{padding:6px}}
 
 #map text{font-size:var(--map-label,16px)}
+
+/* The event list follows the selected window and scrolls independently. */
+body{font-family:"Source Serif 4",Georgia,serif;max-width:1700px}
+button,select,#play,small,strong,footer,label{font-family:inherit}
+#resolution:empty{display:none}
+#tip{position:fixed;pointer-events:none;z-index:12;padding:6px 11px;background:#fff;border:1px solid #262626;max-width:min(310px,90vw);font-size:15px}
+.history h2{font-size:23px;margin:0 0 4px}
+#eventPeriod{color:#851f2b;font-size:14px}
+#context:not(:empty){position:relative;padding:0;margin-top:10px;overflow:auto;height:555px;overscroll-behavior:contain}
+#context>div{display:flex;align-items:center;border-bottom:1px solid var(--line);border-left:3px solid transparent}
+#context .current{background:#f5ece8;border-left-color:#851f2b}
+#context button{background:none;border:0;width:100%;text-align:left;font-size:15px;line-height:1.28;padding:11px}
+#context strong{display:block;color:#851f2b;font-size:14px;letter-spacing:1px;margin-bottom:3px}
+#context a{padding:8px;margin:0;text-decoration:none}
+#context button:focus-visible{outline-offset:-2px}
+@media(min-width:1180px){main{grid-template-columns:minmax(0,1fr) minmax(300px,24%) minmax(225px,19%);gap:12px}main>section,aside{padding:16px}}
+@media(max-width:1179px){.history{grid-column:1/-1}#context:not(:empty){height:230px}}
+@media(max-width:800px){main{grid-template-columns:minmax(0,1fr)}.history{grid-row:2}.tools select{min-width:0}}

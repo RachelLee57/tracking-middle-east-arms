@@ -1,12 +1,82 @@
 [
-  {"year":1956,"title":"Suez Crisis","source":"https://history.state.gov/milestones/1953-1960/suez"},
-  {"year":1967,"title":"Six-Day War","source":"https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967"},
-  {"year":1973,"title":"October Arab–Israeli War","source":"https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973"},
-  {"year":1978,"title":"Camp David Accords","source":"https://history.state.gov/milestones/1977-1980/camp-david"},
-  {"year":1990,"title":"North and South Yemen unify","source":"https://www.un.org/en/about-us/member-states/yemen"},
-  {"year":1990,"title":"Iraq invades Kuwait","source":"https://history.state.gov/milestones/1989-1992/gulf-war"},
-  {"year":1991,"title":"Dissolution of the Soviet Union","source":"https://history.state.gov/milestones/1989-1992/collapse-soviet-union"},
-  {"year":2003,"title":"NATO assumes command of ISAF in Afghanistan","source":"https://www.nato.int/en/what-we-do/operations-and-missions/isafs-mission-in-afghanistan-2001-2014"},
-  {"year":2015,"title":"UN Security Council adopts Resolution 2231 on Iran","source":"https://main.un.org/securitycouncil/en/content/2231/background"},
-  {"year":2021,"title":"NATO’s Resolute Support mission in Afghanistan ends","source":"https://www.nato.int/en/what-we-do/operations-and-missions/resolute-support-mission-in-afghanistan-2015-2021"}
+  {
+    "year": 1956,
+    "title": "Suez Crisis",
+    "source": "https://history.state.gov/milestones/1953-1960/suez"
+  },
+  {
+    "year": 1962,
+    "title": "Algeria gains independence from France",
+    "source": "https://history.state.gov/countries/algeria"
+  },
+  {
+    "year": 1967,
+    "title": "Six-Day War",
+    "source": "https://history.state.gov/milestones/1961-1968/arab-israeli-war-1967"
+  },
+  {
+    "year": 1973,
+    "title": "October Arab–Israeli War",
+    "source": "https://history.state.gov/milestones/1969-1976/arab-israeli-war-1973"
+  },
+  {
+    "year": 1978,
+    "title": "Camp David Accords",
+    "source": "https://history.state.gov/milestones/1977-1980/camp-david"
+  },
+  {
+    "year": 1988,
+    "title": "UN observers monitor the Iran–Iraq ceasefire",
+    "source": "https://peacekeeping.un.org/sites/default/files/past/uniimog.htm"
+  },
+  {
+    "year": 1990,
+    "title": "North and South Yemen unify",
+    "source": "https://www.un.org/en/about-us/member-states/yemen"
+  },
+  {
+    "year": 1990,
+    "title": "Iraq invades Kuwait",
+    "source": "https://history.state.gov/milestones/1989-1992/gulf-war"
+  },
+  {
+    "year": 1991,
+    "title": "Dissolution of the Soviet Union",
+    "source": "https://history.state.gov/milestones/1989-1992/collapse-soviet-union"
+  },
+  {
+    "year": 2003,
+    "title": "NATO assumes command of ISAF in Afghanistan",
+    "source": "https://www.nato.int/en/what-we-do/operations-and-missions/isafs-mission-in-afghanistan-2001-2014"
+  },
+  {
+    "year": 2006,
+    "title": "UN Resolution 1701 calls for a halt to fighting in Lebanon",
+    "source": "https://www.un.org/unispal/en/document/auto-insert-186298"
+  },
+  {
+    "year": 2011,
+    "title": "UN Security Council adopts Resolution 1973 on Libya",
+    "source": "https://main.un.org/securitycouncil/en/s/res/1973-%282011%29"
+  },
+  {
+    "year": 2015,
+    "title": "UN Security Council adopts Resolution 2231 on Iran",
+    "source": "https://main.un.org/securitycouncil/en/content/2231/background"
+  },
+  {
+    "year": 2021,
+    "title": "NATO’s Resolute Support mission in Afghanistan ends",
+    "source": "https://www.nato.int/en/what-we-do/operations-and-missions/resolute-support-mission-in-afghanistan-2015-2021"
+  },
+  {
+    "year": 2023,
+    "title": "7 October attacks in Israel and escalation in Gaza",
+    "source": "https://www.un.org/unispal/wp-content/uploads/2023/10/Escalation-in-the-Gaza-Strip-and-Israel-_-Flash-Update-1-as-of-18_00-7-October-2023-_-United-Nations-Office-for-the-Coordination-of-Humanitarian-Affairs-occupied-Palestinian-territory.pdf"
+  },
+  {
+    "year": 2025,
+    "title": "Gaza ceasefire takes effect on 19 January",
+    "source": "https://www.ochaopt.org/content/humanitarian-situation-update-257-gaza-strip"
+  }
 ]

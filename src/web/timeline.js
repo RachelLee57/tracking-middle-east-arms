@@ -11,7 +11,7 @@ function setTimeline(anchor){
     Math.max(0,windows.findIndex(d=>d.period_end>=anchor))
   $('slider').max=years.length-1
   $('resolution').textContent={
-    fixed:'Separate periods. The final year may form a partial period.',
+    fixed:'',
     annual:'One calendar year per step.',
     rolling:'Trailing windows advance one year at a time. Chart labels show the ending year. Do not add overlapping windows.'
   }[mode]
@@ -33,7 +33,6 @@ function changeRegion(){
     p.style.pointerEvents=inRegion(name)?'auto':'none'
     p.style.opacity=inRegion(name)?1:0.2
   }
-  for(const t of map.querySelectorAll('text'))t.style.display=inRegion(t.textContent)?'':'none'
   // Fit the selected region without changing geographic proportions.
   const boxes=[...shapes].filter(([name])=>inRegion(name)).map(([,p])=>p.getBBox())
   let box=[0,0,1200,500]
@@ -46,8 +45,6 @@ function changeRegion(){
     box=[x+(width-fitted)/2,y+(height-high)/2,fitted,high]
   }
   map.setAttribute('viewBox',box.join(' '))
-  map.style.setProperty('--map-label',Math.max(12,box[2]/52)+'px')
-  $('range').textContent=c.start_year+' — '+c.end_year+'  /  '+available.length+' RECIPIENTS'
   render()
 }
 function setupTimeline(){

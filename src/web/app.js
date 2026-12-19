@@ -21,22 +21,23 @@ function setupMap(){
   map.innerHTML='<defs><pattern id="zero" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#91abbb" stroke-width="2"/></pattern></defs>'
   for(let x=Math.ceil(w/5)*5;x<e;x+=5) svg('path',{d:'M'+X(x)+' 0v500',stroke:'#d9d9d5'})
   for(let y=Math.ceil(s/5)*5;y<n;y+=5) svg('path',{d:'M0 '+Y(y)+'h1200',stroke:'#d9d9d5'})
-  const labels=[]
   for(const f of countries){
     const name=names.find(v=>!nonState.has(v) && (c.aliases[v] ? c.aliases[v]===f.id : v===f.name))
     const path=svg('path',{d:f.rings.map(r=>'M'+r.map(([x,y])=>X(x).toFixed(2)+','+Y(y).toFixed(2)).join('L')+'Z').join(''),class:'land',fill:'#f9f9f6','fill-rule':'evenodd'})
+    path.onpointermove=event=>{
+      const tip=$('tip')
+      tip.textContent=path.getAttribute('aria-label') || name || f.name
+      tip.hidden=false
+      tip.style.left=Math.max(6,Math.min(event.clientX+12,innerWidth-tip.offsetWidth-8))+'px'
+      tip.style.top=Math.max(6,event.clientY-tip.offsetHeight-12)+'px'
+    }
+    path.onpointerleave=()=>{$('tip').hidden=true}
     if(!name)continue
     shapes.set(name,path)
     path.onclick=()=>{
       if($('actors').value==='group')$('actors').value='all'
       chooseProfiles(name);render()
     }
-    if(c.labels[f.id])labels.push([name,...c.labels[f.id]])
-  }
-  for(const [name,x,y] of labels){
-    const t=svg('text',{x:X(x),y:Y(y)})
-    t.textContent=name
-    t.style.pointerEvents='auto';t.style.cursor='pointer';t.onclick=shapes.get(name).onclick
   }
 }
 function profile(d,history){
@@ -62,7 +63,7 @@ function profile(d,history){
     customdata:history.map(label),hovertemplate:'%{customdata}<br>%{y:,} million TIV<extra></extra>',
     marker:{color:years.map(y=>y===d.period_start?'#851f2b':'#526474')}}],
     {paper_bgcolor:'transparent',plot_bgcolor:'transparent',margin:{l:43,r:4,t:10,b:30},
-    font:{family:'Public Sans',color:'#000000',size:11},xaxis:{type:'category',dtick:Math.ceil(years.length/5),fixedrange:true},
+    font:{family:'Source Serif 4',color:'#000000',size:11},xaxis:{type:'category',dtick:Math.ceil(years.length/5),fixedrange:true},
     yaxis:{gridcolor:'#dedede',fixedrange:true,rangemode:'tozero'}},{responsive:true,displayModeBar:false})
 }
 let index=Math.max(0,years.indexOf(c.default_period)),timer
@@ -72,13 +73,13 @@ function render(i=index){
   const name=$('country').value
   $('slider').value=index;$('period').selectedIndex=index
   $('date').textContent=label(rows[0])
+  $('tip').hidden=true
   context(rows[0])
   drawMap(rows,name)
   profile(rows.find(d=>d.recipient===name),periods.filter(d=>d.recipient===name).sort((a,b)=>a.period_start-b.period_start))
 }
 function init(){
   if(!names.length){document.querySelector('main').textContent='No exports found. Add CSVs to data/raw and rebuild.';document.querySelector('.time').remove();return}
-  $('range').textContent=c.start_year+' — '+c.end_year+'  /  '+names.length+' RECIPIENTS'
   for(const supplier of [...new Set(shares.map(r=>r.supplier))].sort()){
     $('supplier').add(new Option(supplier,supplier))
   }
