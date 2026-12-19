@@ -1,0 +1,31 @@
+*{box-sizing:border-box}body{background:#080f19;color:#ebf2fc;font:15px system-ui;margin: auto;padding:2vw;max-width:1480px}header,nav,.stats,.time{display:flex;align-items:center;justify-content:space-between;gap:12px}header{margin-bottom:20px}small,#range,strong{color:#58e3ce;font:600 13px monospace;letter-spacing:1.6px}h1{margin:6px 0 0;letter-spacing:-1px;font-size:clamp(24px,3vw,40px)}main{display:grid;grid-template-columns:2fr minmax(320px,1fr);gap:16px}section,aside{background:#101b2a;border:1px solid #26394f;border-radius:14px;padding:20px;min-width:0}nav{margin-bottom:14px}strong{font-size:17px}svg#map{background:#081624;width:100%;border-radius:8px}path.land{stroke:#41546a;stroke-width:.8}path.active{cursor:pointer}path.active:hover,path.selected{stroke:white;stroke-width:2}text{font:600 13px system-ui;pointer-events:none;text-anchor:middle}
+#legend{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13px;margin:14px 0}i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}footer,.note,label,#scope{color:#a6b9cd;font-size:13px;line-height:1.55}footer,.time{margin-top:16px}select,button{color:white;background:#182b40;border:1px solid #39526a;border-radius:7px;padding:9px;font:inherit;cursor:pointer}#country{display:block;width:100%;margin:12px 0 6px;font-size:20px}.stats{margin:18px 0;border-block:1px solid #29384b;padding-top:14px}h2{margin:5px 0 16px;font-size:26px}#share,a{color:#58e3ce}#bars{height:204px;overflow:auto;margin:14px 0;font-size:14px;padding-right:6px}.row{display:flex;justify-content:space-between}.track{background:#26364b;margin:6px 0 13px;border-radius:4px;overflow:hidden}.track div{height:6px}#chart{height:164px}input{flex:1;min-width:30px;accent-color:#58e3ce}#play{background:#58e3ce;color:#08202c;font-weight:bold;min-width:85px}.time{position:sticky;bottom:6px;z-index:5}
+@media(max-width:800px){main{grid-template-columns:1fr}.time{padding:8px;gap:4px;flex-wrap:wrap}section,aside{padding:12px}#range{display:none}#period{font-size:13px}#map text{font-size:16px}}
+
+/* Editorial theme. Supplier colors are reserved for data. */
+@font-face{font-family:"Public Sans";src:url(public.ttf);font-weight:100 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(serif.ttf);font-weight:200 900;font-display:swap}
+:root{--ink:#000;--hover:#951e28;--line:#d4d3ce}
+body{background:#faf9f6;color:var(--ink);font-family:"Public Sans",sans-serif;font-variant-numeric:tabular-nums}
+header{border-bottom:2px solid;padding-bottom:16px}
+h1,h2,nav b{font-family:"Source Serif 4",Georgia,serif;line-height:1.1}
+h1{font-size:clamp(28px,4vw,54px);font-weight:540}
+h2{font-size:30px;font-weight:550}
+nav b{font-size:22px;font-weight:560}
+section,aside,select,button,#play{color:black;background:white;border-color:var(--line);border-radius:5px}
+small,strong,#range,#share,a,label,footer,.note,#scope{color:black;font-family:inherit}
+small,strong,#range{font-weight:650}
+svg#map{background:#eaece9;border-radius:2px}
+path.land{stroke:#91918b}
+path.active{stroke:#444}
+path.selected{stroke:black;stroke-width:2.4}
+#map text{fill:black;stroke:none;font-weight:500;font-family:"Public Sans",sans-serif}
+#map text:hover{fill:var(--hover)}
+path.active:hover{stroke:var(--hover);stroke-width:3}
+.stats{border-color:var(--line)}
+.track{background:#efefed}
+input{accent-color:black}
+input:hover,input:focus-visible{accent-color:var(--hover)}
+button:hover,select:hover,#play:hover,a:hover,:focus-visible,.row:hover{color:var(--hover);border-color:var(--hover)}
+:focus-visible{outline:2px solid var(--hover);outline-offset:2px}
+.time{box-shadow:none}

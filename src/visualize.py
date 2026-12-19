@@ -1,0 +1,28 @@
+"""Bundle static files so the site also works directly from Finder."""
+import json
+import shutil
+from plotly.offline import get_plotlyjs
+
+
+def visualize(root, config, shares, summary):
+    out = root / "docs"
+    out.mkdir(exist_ok=True)
+    world = json.loads((root / "data/countries.geojson").read_text())
+    west, south, east, north = config["bounds"]
+    countries = []
+    for f in world["features"]:
+        g = f["geometry"]
+        polygons = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+        rings = [ring for polygon in polygons for ring in polygon
+                 if any(west-2 <= x <= east+2 and south-2 <= y <= north+2 for x,y in ring)]
+        if rings:
+            countries.append(dict(**f["properties"], rings=rings))
+    data = dict(config=config, countries=countries,
+                periods=json.loads(summary.to_json(orient="records")),
+                shares=json.loads(shares[shares.tiv_millions.notna()].to_json(orient="records")))
+    for file in (root / "src/web").iterdir():
+        if file.suffix in {".html", ".css", ".js", ".ttf", ".txt"}:
+            shutil.copyfile(file, out / file.name)
+    (out / "dataset.js").write_text("const DATA = " + json.dumps(data) + ";")
+    (out / "plotly.min.js").write_text(get_plotlyjs(), encoding="utf-8")
+    print("Dashboard ready in docs/index.html")

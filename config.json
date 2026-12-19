@@ -1,0 +1,82 @@
+{
+  "title": "Arming the Middle East: Mapping Global Influence",
+  "start_year": 1950,
+  "period_years": 5,
+  "end_year": 2025,
+  "raw": "data/raw",
+  "processed": "data/processed",
+  "bounds": [
+    23,
+    10,
+    77,
+    44
+  ],
+  "default_period": 2020,
+  "aliases": {
+    "Turkiye": "TUR"
+  },
+  "labels": {
+    "TUR": [
+      35,
+      39
+    ],
+    "EGY": [
+      29,
+      27
+    ],
+    "ISR": [
+      34.1,
+      31.6
+    ],
+    "IRQ": [
+      43.5,
+      33
+    ],
+    "IRN": [
+      54,
+      32
+    ],
+    "AFG": [
+      66,
+      34
+    ],
+    "SAU": [
+      44,
+      24
+    ],
+    "BHR": [
+      51,
+      26
+    ],
+    "JOR": [
+      37,
+      30.5
+    ],
+    "SYR": [
+      38,
+      35
+    ],
+    "YEM": [
+      47,
+      15.6
+    ]
+  },
+  "colors": {
+    "United States": "#547fa0",
+    "Soviet Union": "#b95e56",
+    "Russia": "#b68445",
+    "France": "#80769e",
+    "United Kingdom": "#497f76",
+    "China": "#a25470",
+    "Germany": "#848542",
+    "Spain": "#9e765d",
+    "United Arab Emirates": "#40827e",
+    "Iran": "#698654",
+    "Belgium": "#97687e",
+    "Netherlands": "#bb7547",
+    "Turkiye": "#507a8a",
+    "Belarus": "#827357",
+    "North Korea": "#846986",
+    "unknown supplier(s)": "#737c85"
+  }
+}
