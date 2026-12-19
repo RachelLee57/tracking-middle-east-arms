@@ -1,12 +1,13 @@
 const $ = id => document.getElementById(id)
-const {config:c, countries, periods, shares} = DATA
+const {config:c, countries} = DATA
+let {periods, shares}=DATA.timelines.fixed
 const [w,s,e,n] = c.bounds
-const X = x => (x-w)*800/(e-w), Y = y => (n-y)*572/(n-s)
+const X = x => (x-w)*1200/(e-w), Y = y => (n-y)*500/(n-s)
 const names = [...new Set(periods.map(d=>d.recipient))]
-const years = [...new Set(periods.map(d=>d.period_start))].sort((a,b)=>a-b)
+let years = [...new Set(periods.map(d=>d.period_start))].sort((a,b)=>a-b)
 const label = d => d.period_start+(d.period_end===d.period_start?'':'–'+d.period_end)+(d.partial_period?' · partial':'')
 const color = name => c.colors[name] || 'hsl('+([...name].reduce((a,b)=>a*31+b.charCodeAt(0)|0,0)>>>0)%360+' 24% 48%)'
-const pct = v => v==null?'—':v.toFixed(1)+'%'
+const pct = v => v==null?'—':v>0&&v<0.05?'<0.1%':v.toFixed(1)+'%'
 const fmt = v => v==null?'—':v.toLocaleString('en-US')
 const map = $('map')
 const shapes = new Map()
@@ -18,8 +19,8 @@ function svg(tag,attrs){
 }
 function setupMap(){
   map.innerHTML='<defs><pattern id="zero" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6L6 0" stroke="#91abbb" stroke-width="2"/></pattern></defs>'
-  for(let x=Math.ceil(w/5)*5;x<e;x+=5) svg('path',{d:'M'+X(x)+' 0v572',stroke:'#d9d9d5'})
-  for(let y=Math.ceil(s/5)*5;y<n;y+=5) svg('path',{d:'M0 '+Y(y)+'h800',stroke:'#d9d9d5'})
+  for(let x=Math.ceil(w/5)*5;x<e;x+=5) svg('path',{d:'M'+X(x)+' 0v500',stroke:'#d9d9d5'})
+  for(let y=Math.ceil(s/5)*5;y<n;y+=5) svg('path',{d:'M0 '+Y(y)+'h1200',stroke:'#d9d9d5'})
   const labels=[]
   for(const f of countries){
     const name=names.find(v=>!nonState.has(v) && (c.aliases[v] ? c.aliases[v]===f.id : v===f.name))
@@ -57,7 +58,7 @@ function profile(d,history){
     track.append(fill);bars.append(row,track)
   }
   bars.scrollTop=0
-  Plotly.react('chart',[{type:'bar',x:years.map(String),y:history.map(r=>r.total_tiv_millions),
+  Plotly.react('chart',[{type:'bar',x:history.map(r=>String($('timeline').value==='rolling'?r.period_end:r.period_start)),y:history.map(r=>r.total_tiv_millions),
     customdata:history.map(label),hovertemplate:'%{customdata}<br>%{y:,} million TIV<extra></extra>',
     marker:{color:years.map(y=>y===d.period_start?'#851f2b':'#526474')}}],
     {paper_bgcolor:'transparent',plot_bgcolor:'transparent',margin:{l:43,r:4,t:10,b:30},
@@ -86,7 +87,7 @@ function init(){
   $('actors').options[2].disabled=!names.some(n=>nonState.has(n))
   $('actors').onchange=()=>{chooseProfiles($('country').value);render()}
   $('view').onchange=$('supplier').onchange=()=>render()
-  for(const year of years)$('period').add(new Option(label(periods.find(d=>d.period_start===year)),year))
+  setupTimeline()
   setupMap()
   const ranked=periods.filter(d=>d.period_start===years[index] && shapes.has(d.recipient)).sort((a,b)=>b.total_tiv_millions-a.total_tiv_millions)
   chooseProfiles(ranked[0]?.recipient||names[0])

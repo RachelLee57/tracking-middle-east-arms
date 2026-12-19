@@ -1,13 +1,13 @@
 {
-  "title": "Arming the Middle East: Mapping Global Influence",
+  "title": "Arming the Middle East and North Africa: Mapping Global Influence",
   "start_year": 1950,
   "period_years": 5,
   "end_year": 2025,
   "raw": "data/raw",
   "processed": "data/processed",
   "bounds": [
-    23,
-    10,
+    -19,
+    9,
     77,
     44
   ],
@@ -25,8 +25,8 @@
       27
     ],
     "ISR": [
-      34.1,
-      31.6
+      32,
+      32
     ],
     "IRQ": [
       43.5,
@@ -45,12 +45,12 @@
       24
     ],
     "BHR": [
-      51,
+      52,
       26
     ],
     "JOR": [
       37,
-      30.5
+      30
     ],
     "SYR": [
       38,
@@ -59,6 +59,26 @@
     "YEM": [
       47,
       15.6
+    ],
+    "MAR": [
+      -6,
+      32
+    ],
+    "DZA": [
+      2,
+      28
+    ],
+    "TUN": [
+      10,
+      35
+    ],
+    "LBY": [
+      17,
+      27
+    ],
+    "KWT": [
+      48,
+      29.5
     ]
   },
   "colors": {
@@ -81,6 +101,46 @@
   },
   "non_state_recipients": [
     "PKK (Turkiye)*",
-    "PLO (Israel)*"
-  ]
+    "PLO (Israel)*",
+    "Kurdistan Regional Government (Iraq)*"
+  ],
+  "regions": {
+    "North Africa": [
+      "Algeria",
+      "Egypt",
+      "Libya",
+      "Morocco",
+      "Tunisia",
+      "Sudan",
+      "Mauritania"
+    ],
+    "Arabian Peninsula": [
+      "Bahrain",
+      "Kuwait",
+      "Saudi Arabia",
+      "Yemen",
+      "Oman",
+      "Qatar",
+      "United Arab Emirates"
+    ],
+    "Levant": [
+      "Israel",
+      "Jordan",
+      "Syria",
+      "PLO (Israel)*",
+      "Lebanon"
+    ],
+    "Iraq and Iran": [
+      "Iran",
+      "Iraq",
+      "Kurdistan Regional Government (Iraq)*"
+    ],
+    "Anatolia": [
+      "Turkiye",
+      "PKK (Turkiye)*"
+    ],
+    "South Asia": [
+      "Afghanistan"
+    ]
+  }
 }

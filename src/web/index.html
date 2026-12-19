@@ -1,15 +1,17 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Arming the Middle East</title><link rel="stylesheet" href="style.css">
-<header><div><small>◈ &nbsp; MAPPING GLOBAL INFLUENCE</small><h1>Arming the Middle East</h1></div><span id="range"></span></header>
+<title>Arming the Middle East and North Africa</title><link rel="stylesheet" href="style.css">
+<header><div><small>◈ &nbsp; MAPPING GLOBAL INFLUENCE</small><h1>Arming the Middle East and North Africa</h1></div><span id="range"></span></header>
 <div class="tools">
+<label>Timeline<select id="timeline"><option value="fixed" selected>5-year periods</option><option value="annual">Annual</option><option value="rolling">Rolling 5-year</option></select></label>
+<label>Region<select id="region"><option value="">All regions</option></select></label>
 <label>Map view<select id="view"><option value="leader">Leading supplier</option><option value="supplier">One supplier’s share</option><option value="volume">Transfer volume</option><option value="hhi">Supplier concentration</option></select></label>
 <label id="supplierBox" hidden>Supplier<select id="supplier"></select></label>
-<label>Recipient profiles<select id="actors"><option value="all">All recipients</option><option value="state">States</option><option value="group">Non-state actors</option></select></label>
+<label>Recipient profiles<select id="actors"><option value="all">All recipients</option><option value="state">States</option><option value="group">Non-state & subnational</option></select></label>
 </div>
-<main><section><nav><b id="heading">Leading arms supplier</b><strong id="date"></strong></nav>
-<svg id="map" viewBox="0 0 800 572" aria-label="Recipient countries by leading supplier"></svg>
+<div id="resolution" class="note"></div><main><section><nav><b id="heading">Leading arms supplier</b><strong id="date"></strong></nav>
+<svg id="map" viewBox="0 0 1200 500" aria-label="Recipient countries by leading supplier"></svg>
 <div id="legend"></div><div id="mapKey" class="note"></div>
-<div class="note">Present-day boundaries throughout. Gray indicates no identified deliveries, stripes a recorded zero and off-white land outside the mapped sample.</div>
+<div class="note">Present-day boundaries throughout. Gray indicates no identified deliveries, stripes a recorded zero and off-white land outside the selection.</div>
 <div id="context"></div>
 </section><aside><small>RECIPIENT PROFILE</small><select id="country" aria-label="Recipient"></select><div id="scope"></div>
 <div class="stats"><div><label>Total TIV · millions</label><h2 id="volume"></h2></div><div><label>Leading share</label><h2 id="share"></h2></div></div>
@@ -19,6 +21,6 @@
 <details><summary>Methods, coverage and limitations</summary>
 <p>Each share divides one supplier’s summed annual TIV by all suppliers’ summed annual TIV for that recipient and period. SIPRI rounds annual figures. Close rankings can change with rounding. A reported zero may reflect small deliveries. Blanks mean no deliveries were identified.</p>
 <p>Concentration (HHI) sums squared supplier shares expressed as fractions. A single supplier scores 1. Two equal suppliers score 0.5. Unknown suppliers form one category, which may overstate concentration. No share or HHI is assigned when total recorded volume is zero or missing.</p>
-<p>Profiles for non-state actors are separate from state totals. The map always shows states. The sample covers only loaded exports of major conventional arms. Dates provide context and do not establish causation. Compare the final partial period with care.</p></details>
-<footer>Information from the <a href="https://www.sipri.org/databases/armstransfers">Stockholm International Peace Research Institute (SIPRI) Arms Transfers Database</a> · Displayed annual figures are rounded. TIV measures transfer volume, not prices. Shares describe recorded supply and do not directly measure political influence. Partial periods cover fewer years. <a href="https://www.naturalearthdata.com/">Natural Earth</a> present-day boundaries are used throughout. Non-state recipients are available in the profile menu.</footer>
-<script src="plotly.min.js"></script><script src="dataset.js"></script><script src="views.js"></script><script src="app.js"></script></html>
+<p>Profiles for non-state and subnational recipients are separate from state totals. The map always shows states. The sample covers only loaded exports of major conventional arms. Dates provide context and do not establish causation. Rolling shares use the sum of deliveries across the full window divided by the corresponding recipient total. Region filters use project groupings. A partial period covers fewer years.</p></details>
+<footer>Information from the <a href="https://www.sipri.org/databases/armstransfers">Stockholm International Peace Research Institute (SIPRI) Arms Transfers Database</a> · Displayed annual figures are rounded. TIV measures transfer volume, not prices. Shares describe recorded supply and do not directly measure political influence. Partial periods cover fewer years. <a href="https://www.naturalearthdata.com/">Natural Earth</a> present-day boundaries are used throughout. Non-state and subnational recipients are available in the profile menu.</footer>
+<script src="plotly.min.js"></script><script src="dataset.js"></script><script src="views.js"></script><script src="timeline.js"></script><script src="app.js"></script></html>

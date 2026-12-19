@@ -4,7 +4,7 @@ import shutil
 from plotly.offline import get_plotlyjs
 
 
-def visualize(root, config, shares, summary):
+def visualize(root, config, tables):
     out = root / "docs"
     out.mkdir(exist_ok=True)
     world = json.loads((root / "data/countries.geojson").read_text())
@@ -22,9 +22,13 @@ def visualize(root, config, shares, summary):
         if not (isinstance(event.get("year"), int) and event.get("title")
                 and event.get("source", "").startswith("https://")):
             raise ValueError(f"Invalid historical event: {event}")
-    data = dict(config=config, events=events, countries=countries,
-                periods=json.loads(summary.to_json(orient="records")),
-                shares=json.loads(shares[shares.tiv_millions.notna()].to_json(orient="records")))
+    timelines = {}
+    for mode, (shares, summary) in tables.items():
+        visible = shares.loc[shares.tiv_millions.notna(),
+                             ["recipient", "supplier", "period_start", "share_pct", "tiv_millions"]]
+        timelines[mode] = dict(periods=json.loads(summary.to_json(orient="records")),
+                               shares=json.loads(visible.to_json(orient="records")))
+    data = dict(config=config, events=events, countries=countries, timelines=timelines)
     for file in (root / "src/web").iterdir():
         if file.suffix in {".html", ".css", ".js", ".ttf", ".txt"}:
             shutil.copyfile(file, out / file.name)

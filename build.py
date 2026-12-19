@@ -10,6 +10,6 @@ if __name__ == "__main__":
     try:
         config = json.loads((root / "config.json").read_text())
         tables = analyze(clean(root, config), root, config)
-        visualize(root, config, *tables)
+        visualize(root, config, tables)
     except (ValueError, OSError, KeyError) as error:
         raise SystemExit(f"Build failed: {error}") from error

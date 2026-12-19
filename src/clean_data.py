@@ -1,4 +1,4 @@
-"""Read SIPRI single-recipient exports and check their rounded totals."""
+"""Read SIPRI single and combined exports and check their rounded totals."""
 import csv
 import hashlib
 import io
@@ -22,9 +22,21 @@ def number(cell, location):
     return int(cell)
 
 
-def parse(path, years):
+def sections(path, years):
     raw = path.read_bytes()
     lines = raw.decode("utf-8-sig").splitlines(keepends=True)
+    starts = [i for i, line in enumerate(lines) if line.strip() == "Volume of transfers of major arms"]
+    if not starts or starts[0] != 0:
+        starts.insert(0, 0)
+    for index, start in enumerate(starts, 1):
+        end = starts[index] if index < len(starts) else len(lines)
+        try:
+            yield parse_section(path, years, lines[start:end], index, hashlib.sha256(raw).hexdigest())
+        except ValueError as error:
+            raise ValueError(f"{path.name}, section {index}: {error}") from error
+
+
+def parse_section(path, years, lines, index, digest):
     start = next((i for i, line in enumerate(lines)
                   if line.startswith(("Supplier,", '"Supplier",'))), None)
     if start is None or "millions of SIPRI trend-indicator values" not in "".join(lines[:start]):
@@ -39,6 +51,10 @@ def parse(path, years):
                 "Sum total years", "Percentage of total"]
     if header != expected:
         raise ValueError(f"Unexpected columns or year range. Expected {period} annual supplier export")
+    info = dict(source_file=path.name, section=index, sha256=digest,
+                preamble="".join(lines[:start]), columns=header)
+    if not rows:
+        return [], [], dict(info, recipient=None, disposition="empty")
     if len(rows) < 2 or any(len(r) != len(header) for r in rows):
         raise ValueError("Missing rows or incorrect column count")
     prefix = "Total exports to "
@@ -86,10 +102,35 @@ def parse(path, years):
             status = "missing" if value is None else ("zero" if value == 0 else "positive")
             records.append([recipient, name, year, value, status, path.name])
 
-    metadata = dict(source_file=path.name, recipient=recipient,
-                    sha256=hashlib.sha256(raw).hexdigest(),
-                    preamble="".join(lines[:start]), columns=header,
-                    summaries=[[r[0], *r[-4:]] for r in rows])
+    info.update(recipient=recipient, summaries=[[r[0], *r[-4:]] for r in rows])
+    return records, checks, info
+
+
+def reconcile(blocks):
+    """Only collapse complete, matching tables. Never combine conflicting releases."""
+    records, checks, metadata, seen = [], [], [], {}
+    for data, audit, info in blocks:
+        metadata.append(info)
+        if not data:
+            continue
+        name = info["recipient"]
+        location = f'{info["source_file"]} section {info["section"]}'
+        cells = {(row[1], row[2]): row[3] for row in data}
+        if len(cells) != len(data):
+            raise ValueError(f"Duplicate supplier within {location}")
+        totals = {(r[2], r[3]): r[6] for r in audit}
+        if name in seen:
+            old, reported, origin = seen[name]
+            if old != cells or reported != totals:
+                key = next((k for k in old.keys() | cells.keys()
+                            if old.get(k, "absent") != cells.get(k, "absent")), "reported totals")
+                raise ValueError(f"Conflict for {name} at {key}: {origin} vs {location}. Keep one release.")
+            info.update(disposition="duplicate", duplicate_of=origin)
+            continue
+        seen[name] = cells, totals, location
+        info["disposition"] = "included"
+        records.extend(data)
+        checks.extend(audit)
     return records, checks, metadata
 
 
@@ -101,17 +142,13 @@ def clean(root, config):
     years = range(config["start_year"], config["end_year"]+1)
     if not years:
         raise ValueError("Invalid year range")
-    records, checks, metadata = [], [], []
-    for path in sorted(source.iterdir()):
-        if path.is_file() and path.suffix.lower() == ".csv":
-            try:
-                data, audit, info = parse(path, years)
-            except ValueError as error:
-                raise ValueError(f"{path.name}: {error}") from error
-            records.extend(data)
-            checks.extend(audit)
-            metadata.append(info)
-
+    files = [p for p in sorted(source.iterdir()) if p.is_file() and p.suffix.lower() == ".csv"]
+    records, checks, metadata = reconcile(block for p in files for block in sections(p, years))
+    for item in metadata:
+        if item["disposition"] != "included":
+            print(item["disposition"], item["recipient"], "section", item["section"], item["source_file"])
+    if files and not records:
+        raise ValueError("No populated SIPRI sections found")
     frame = pd.DataFrame(records, columns=FIELDS).astype({"tiv_millions": "Int64"})
     duplicates = frame.duplicated(FIELDS[:3], keep=False)
     if duplicates.any():
@@ -128,6 +165,6 @@ def clean(root, config):
                                               encoding="utf-8")
         for file in staging.iterdir():
             file.replace(output / file.name)
-    print(f"{len(metadata)} exports, {len(frame)} rows", frame.status.value_counts().to_dict())
+    print(f"{len(files)} files, {len(metadata)} sections, {len(frame)} rows", frame.status.value_counts().to_dict())
     print("Checks", audit.result.value_counts().to_dict())
     return frame

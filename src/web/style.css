@@ -45,3 +45,10 @@ summary:hover{color:var(--hover)}
 .row{gap:8px}
 .row span{white-space:nowrap}
 @media(max-width:600px){.tools{gap:6px}.tools label:not([hidden]){justify-content:space-between;width:100%}nav{flex-wrap:wrap}.tools select{max-width:65%}#map text{font-size:14px}.time{bottom:0}}
+#resolution{margin:-4px 0 15px}
+#map text{font-size:16px}
+#map{min-height:220px}
+#mapKey{margin-bottom:4px}
+@media(max-width:700px){#map text{font-size:18px}#map{min-height:0}.tools label:not([hidden]){gap:4px}.tools select{padding:6px}}
+
+#map text{font-size:var(--map-label,16px)}

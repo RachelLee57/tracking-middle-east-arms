@@ -1,5 +1,5 @@
 // Shared scales keep the same color meaning as the timeline moves.
-const volumeMax = Math.max(0,...DATA.periods.map(d=>d.total_tiv_millions || 0))
+let volumeMax = 0
 const nonState = new Set(DATA.config.non_state_recipients)
 const getSupplier = d => DATA.shares.find(r=>r.period_start===d.period_start &&
   r.recipient===d.recipient && r.supplier===$('supplier').value)
@@ -29,6 +29,12 @@ function drawMap(rows,selected){
   for(const d of rows){
     const p=shapes.get(d.recipient)
     if(!p)continue
+    if(!inRegion(d.recipient)){
+      p.setAttribute('class','land')
+      p.setAttribute('fill','#f9f9f6')
+      p.replaceChildren()
+      continue
+    }
     const m=metric(d,mode)
     if(m.key)keys.add(m.key)
     p.setAttribute('class','land active'+(selected===d.recipient?' selected':''))
@@ -80,7 +86,7 @@ function chooseProfiles(preferred){
   const filter=$('actors').value
   const menu=$('country')
   menu.replaceChildren()
-  for(const name of names){
+  for(const name of names.filter(inRegion)){
     if(filter==='all'||(filter==='group')===nonState.has(name))menu.add(new Option(name,name))
   }
   if([...menu.options].some(o=>o.value===preferred))menu.value=preferred
