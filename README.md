@@ -1,22 +1,23 @@
 # Arms Imports in the Middle East and North Africa Region
 
-**[Open the interactive dashboard →](https://rachellee57.github.io/tracking-middle-east-arms/)**
-
-[Build instructions for the source code](GUIDE.md#getting-started)
+**[Check out the interactive dashboard here! →](https://rachellee57.github.io/tracking-middle-east-arms/)**
+My hope is that this will spark further interest for others in learning about the region and it's complex dynamics!  
 
 Examining arms imports in the MENA region can provide understanding about motivations and dynamics of global powers and why the Middle East is of such importance geographically and in balance of power.  
-This map highlights the role of global powers in shaping political developments in this region.  It's important to note that examining this visualization alone doesn't establish influence and tensions between states, within states, because it only tracks major arms imports.  
-My hope is that this will spark a further personal dive into learning about the region and it's complex dynamics!  
+This map highlights the role of global powers in shaping political developments in this region.  It's important to note that tracking major arms imports alone doesn't capture all power balances, tensions, and influence between states and within states, especially any non-state-backed grassroots resistance movements.  
+
+
+## Post-colonial trends, rise of authoritarian regimes 
+We can examine trends such as the rise of authoritarian states after decolonization, kicking in after WWI.  Variations of leftist, Arab socialist, anti-colonial movements increased after WWI.  For example, the Ba'athist party in Syria and Iraq, Gamal Abdul Nasser in Egypt, Muammar Qaddafi in Libya, or Reza Pahlavi Shah in Iran.  However after these leaders came into power, they capitalized on building a one-party police state with no room for political opposition, more characteristic of authoritarian police states.  These states were often dependent on Western weapons for building a military, modernizing heavily, and funding it through oil or other resources (rather than taxes).  As a result, opposition movements often included an Islamic element in response to the secular, western influences in these regimes, and were forced to be violent.  For example, the Iranian Revolution, the Muslim Brotherhood in Egypt, and the Arab Spring of 2011.  
+
+# Cold War 
+The Middle East was an important proxy region between the US and Soviet Union.  The US foreign policy of this time included 3 pillars - containment of USSR communism, access to oil resources, and preservation of Israel.  
+
+## Iran's story 
+For example, if we examine the Iranian Revolution in 1977-79, an opposition force existed and was growing especially after D'Arcy Oil Concessions of 1901, and strengthen in response to the Shah's authoritarian police state that eventually alienated every opposition group in Iran - liberals, middle class Bazaars, communists, Shi'i clergy leading to the Revolution.  The 1950s Iran transformed into a classic Rentier state, drawing wealth from oil resources and reinvested in American weapons.  This fueled opposition.  The resulting Islamic Republic that emerged from the Revolution and legitimized by the Iraq-Iran War in 1980, had an intense anti-western, revolutionary and radical Shi'i Islamic nature. As a result, the 1980s Iran turned towards the East - Russia and China for alliance.  
+
 
 ## Data 
 This interactive dashboard maps imports  of major conventional arms to 19 recipients using the [SIPRI Arms Transfers Database](https://www.sipri.org/databases/armstransfers) from 1950-2025.  
-
-
-
-## Reading the map
-
-- Blanks mean no deliveries were identified. A recorded zero can represent a small delivery.
-- The map uses present-day borders. Non-state groups have separate profiles.
-- The final fixed period covers 2025 alone. Rolling windows overlap.
-
 [Setup, data and methods](GUIDE.md)
+[Build instructions for the source code](GUIDE.md#getting-started)
